@@ -15,7 +15,7 @@ A PHP and MySQL web application with registration, login, and a profile page tha
 - REST API widgets on the profile page:
   - Hacker News: top stories
   - NIST NVD: newest critical vulnerabilities (CVEs)
-  - Cloudflare Radar: mobile vs desktop traffic (optional, needs a free API token)
+  - Cloudflare Radar: mobile vs desktop traffic (optional, needs a free API token to enable)
 - Responsive design (CSS grid and flexbox)
 - **Account activity panel** on the profile page: last 10 security events, previous login (time, IP, device) and an alert when someone failed to log in to your account
 - **JavaScript helpers** (`js/app.js`): live form validation, password strength meter, show/hide password, and a warning before automatic logout
@@ -47,11 +47,12 @@ A PHP and MySQL web application with registration, login, and a profile page tha
 
 1. Copy the project folder to `C:\xampp\htdocs\` (for example `C:\xampp\htdocs\Secure-PHP-Web-App`).
 2. Start **Apache** and **MySQL** in the XAMPP control panel.
-3. Open `http://localhost/phpmyadmin`, create a database named `secure_app`, then import `secure_app.sql`, then import `security_log.sql`.
+3. Open `http://localhost/phpmyadmin`, create a database named `secure_app`, then import `secure_app.sql` (it creates all three tables).
 4. Copy `config.example.php` to `config.php` and set your values:
    - `APP_NAME` and `AUTHORS`
    - Database settings (XAMPP defaults: user `root`, empty password)
-   - `CF_RADAR_TOKEN` (optional, leave empty to skip the Cloudflare widget)
+    - `CF_RADAR_TOKEN` (optional). Leave it empty if you do not want to enable the Cloudflare Radar widget. To enable it, provide a valid Cloudflare API token with Radar Read permission.
+   **Note:** Each user should configure their own local `config.php`. No shared API token is required to run the main application.
 5. Open `http://localhost/Secure-PHP-Web-App/`.
 
 `config.php` is listed in `.gitignore` so credentials and tokens are never committed.
@@ -66,7 +67,6 @@ A PHP and MySQL web application with registration, login, and a profile page tha
 ├── logout.php           Logout
 ├── config.example.php   Config template (copy to config.php)
 ├── secure_app.sql       Database schema
-├── security_log.sql     Security event log table (import after secure_app.sql)
 ├── css/style.css        Styles
 ├── js/app.js            Form validation, password meter, show/hide password, timeout warning
 └── includes/

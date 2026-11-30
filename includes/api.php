@@ -132,17 +132,41 @@ function pwned_count(string $password): ?int {
     $hash   = strtoupper(sha1($password));
     $prefix = substr($hash, 0, 5);
     $suffix = substr($hash, 5);
+    $url    = 'https://api.pwnedpasswords.com/range/' . $prefix;
+    $headers = ['User-Agent: IT670-student-project', 'Add-Padding: true'];
 
-    $ch = curl_init('https://api.pwnedpasswords.com/range/' . $prefix);
-    curl_setopt_array($ch, [
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_TIMEOUT        => 5,
-        CURLOPT_SSL_VERIFYPEER => true,
-        CURLOPT_HTTPHEADER     => ['User-Agent: IT670-student-project', 'Add-Padding: true'],
-    ]);
-    $body = curl_exec($ch);
-    $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    curl_close($ch);
+    $body = false;
+    $code = 0;
+
+    if (function_exists('curl_init')) {
+        $ch = curl_init($url);
+        curl_setopt_array($ch, [
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT        => 5,
+            CURLOPT_CONNECTTIMEOUT => 5,
+            CURLOPT_SSL_VERIFYPEER => true,
+            CURLOPT_HTTPHEADER     => $headers,
+        ]);
+        $body = curl_exec($ch);
+        $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+    } else {
+        // Fallback when the cURL extension is not available
+        $context = stream_context_create([
+            'http' => [
+                'method'        => 'GET',
+                'header'        => implode("\r\n", $headers),
+                'timeout'       => 5,
+                'ignore_errors' => true,
+            ],
+            'ssl' => ['verify_peer' => true, 'verify_peer_name' => true],
+        ]);
+        $body = @file_get_contents($url, false, $context);
+        if ($body !== false && isset($http_response_header[0])
+            && preg_match('#\s(\d{3})\s#', $http_response_header[0], $m)) {
+            $code = (int) $m[1];
+        }
+    }
 
     if ($body === false || $code !== 200) {
         return null;    // fail open: registration still works if the API is down

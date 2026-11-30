@@ -1,5 +1,5 @@
-<?php
 // Copy this file to config.php and fill in your own values.
+<?php
 
 // ===== App info =====
 const APP_NAME = 'SecurePortal';
@@ -10,7 +10,10 @@ const DB_NAME = 'secure_app';
 const DB_USER = 'root';
 const DB_PASS = '';          // XAMPP's root password is empty by default
 
+
+
 // ===== Cloudflare Radar API token (free) =====
+// Paste your token between the quotes.
 // Paste your token between the quotes. Never commit the real token.
 const CF_RADAR_TOKEN = '';
 
