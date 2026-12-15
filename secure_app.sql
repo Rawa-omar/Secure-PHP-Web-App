@@ -46,6 +46,13 @@ CREATE TABLE `users` (
   KEY `email` (`email`,`ip`,`attempted_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+CREATE TABLE login_lockouts (
+    email VARCHAR(254) NOT NULL,
+    ip VARCHAR(45) NOT NULL,
+    locked_until DATETIME NOT NULL,
+    PRIMARY KEY (email, ip)
+);
+
 -- Security event log: login_success, login_failed, login_blocked, csrf_failed, logout, session_timeout
 CREATE TABLE `security_log` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
