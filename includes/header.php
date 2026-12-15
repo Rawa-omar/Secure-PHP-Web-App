@@ -10,7 +10,7 @@ send_security_headers();
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= e($pageTitle ?? APP_NAME) ?> | <?= APP_NAME ?></title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="/Secure-PHP-Web-App/css/style.css">
 </head>
 <body<?= isset($_SESSION['user_id']) ? ' data-idle-timeout="' . (int) IDLE_TIMEOUT . '"' : '' ?>>
 <a class="skip" href="#main">Skip to content</a>

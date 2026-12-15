@@ -1,4 +1,16 @@
 <?php
+
+
+// ---------- Output Escaping (XSS Protection) ----------
+
+// Make user-provided text safe before displaying it in HTML.
+function e(?string $text): string {
+
+    // Convert special HTML characters into safe HTML entities.
+    return htmlspecialchars($text ?? '', ENT_QUOTES, 'UTF-8');
+}
+
+
 // ---------- CSRF Token Generation ----------
 // Generates a CSRF token and stores it in the user's session
 function csrf_token(): string {
