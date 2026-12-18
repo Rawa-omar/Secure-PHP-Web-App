@@ -54,16 +54,17 @@ function client_ip(): string {
 // checks if the user is currently blocked from logging in
 function is_locked_out(string $email): bool { 
 
-      // check if there is an active lockout for this email and IP
-    $stmt = db()->prepare(
-        'SELECT COUNT(*) FROM login_lockouts
-         WHERE email = ? AND ip = ? AND locked_until > NOW()'
-    );
-     // Run the query using the email and IP address 
-    $stmt->execute([$email, client_ip()]);
-
-    // if an active lockout exists return true if not return false
-    return (int) $stmt->fetchColumn() > 0;
+    try {
+        $stmt = db()->prepare(
+            'SELECT COUNT(*) FROM login_lockouts
+             WHERE email = ? AND ip = ? AND locked_until > NOW()'
+        );
+        $stmt->execute([$email, client_ip()]);
+        return (int) $stmt->fetchColumn() > 0;
+    } catch (PDOException $ex) {
+        error_log('is_locked_out failed: ' . $ex->getMessage());
+        return true;   // fail closed: if the lockout can't be checked, don't allow the login
+    }
 }
 
 // ---------- Failed Login Attempts ----------
