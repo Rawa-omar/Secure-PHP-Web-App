@@ -141,6 +141,7 @@ input:focus { border-color: var(--blue); }
 input.invalid { border-color: var(--danger); }
 .field-msg { color: var(--danger); font-size: .88rem; margin: 4px 0 0; min-height: 0; }
 .field-msg:empty { display: none; }
+.field-msg.ok { color: var(--ok); }
 .meter { height: 6px; background: var(--line); border-radius: 3px; margin-top: 8px; overflow: hidden; }
 .meter-bar { height: 100%; width: 0; transition: width .2s, background .2s; }
 .meter-bar.weak { background: var(--danger); }

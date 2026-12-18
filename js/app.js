@@ -110,7 +110,9 @@
       if (!input) return true;
       var error = rules[name](input.value, form);
       var msg = messageFor(input);
-      msg.textContent = error || '';
+      var showOk = !error && name === 'mobile';
+      msg.textContent = error || (showOk ? '✓ Valid mobile number' : '');
+      msg.classList.toggle('ok', showOk);
       input.classList.toggle('invalid', !!error);
       input.setAttribute('aria-invalid', error ? 'true' : 'false');
       return !error;
@@ -124,7 +126,7 @@
         check(name);
       });
       input.addEventListener('input', function () {
-        if (touched[name]) check(name);
+        if (touched[name] || name === 'mobile') check(name);
         // re-check confirm when the password changes
         if (name === 'password' && touched.confirm) check('confirm');
       });
@@ -151,10 +153,12 @@
       return '';
     },
     mobile: function (v) {
-      return /^(05\d{8}|\+9665\d{8})$/.test(v.trim())
-          ? ''
-          : 'Enter a valid Saudi mobile number (e.g. 0501234567).';
-  },
+      v = v.trim();
+      if (v === '') return 'Enter your mobile number.';
+      if (/^(05[0-9]{8}|\+9665[0-9]{8})$/.test(v)) return '';
+      var digits = v.replace(/\D/g, '').length;
+      return digits + ' digits entered. Use 05XXXXXXXX or +9665XXXXXXXX.';
+    },
     email: function (v) {
       v = v.trim();
       if (!EMAIL_RE.test(v)) return 'Enter a valid email address.';

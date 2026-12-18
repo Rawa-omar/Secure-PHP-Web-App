@@ -37,10 +37,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = 'Enter your name (up to 100 characters).';
     }
     // Check that the mobile number has a valid number of digits
-    if (!preg_match('/^(05\d{8}|\+9665\d{8})$/', $mobile)) {
-        $errors[] = 'Please enter a valid Saudi mobile number.';
+    if (!preg_match('/^(05[0-9]{8}|\+9665[0-9]{8})$/', $mobile)) {
+        $errors[] = 'Enter a valid Saudi mobile number (05XXXXXXXX or +9665XXXXXXXX).';
     }
-    // Check that the email address has a valid format
+        //Check that the email address has a valid format
     if (!filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($email) > 150) {
         $errors[] = 'Enter a valid email address.';
     }
@@ -110,8 +110,8 @@ require __DIR__ . '/includes/header.php';
     <input type="text" id="name" name="name" value="<?= e($name) ?>" required maxlength="100" autocomplete="name">
 
     <label for="mobile">Mobile number</label>
-    <input type="tel" id="mobile" name="mobile" value="<?= e($mobile) ?>" required autocomplete="tel">
-
+    <input type="tel" id="mobile" name="mobile" value="<?= e($mobile) ?>" required maxlength="13" autocomplete="tel">
+    <p class="hint">05XXXXXXXX or +9665XXXXXXXX</p>
     <label for="email">Email</label>
     <input type="email" id="email" name="email" value="<?= e($email) ?>" required autocomplete="email">
     <!-- Ask the user to create a password and confirm it below -->
