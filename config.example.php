@@ -1,5 +1,5 @@
-// Copy this file to your config.php and fill in your own values.
 <?php
+// Copy this file to your config.php and fill in your own values.
 
 // ===== App info =====
 const APP_NAME = '';

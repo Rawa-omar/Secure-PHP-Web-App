@@ -47,7 +47,7 @@ A PHP and MySQL web application with registration, login, and a profile page tha
 
 1. Copy the project folder to `C:\xampp\htdocs\` (for example `C:\xampp\htdocs\Secure-PHP-Web-App`).
 2. Start **Apache** and **MySQL** in the XAMPP control panel.
-3. Open `http://localhost/phpmyadmin`, create a database named `secure_app`, then import `secure_app.sql` (it creates all three tables).
+3. Open `http://localhost/phpmyadmin`, create a database named `secure_app`, then import `secure_app.sql` (it creates all all four tables ).
 4. Copy `config.example.php` to `config.php` and set your values:
    - `APP_NAME` and `AUTHORS`
    - Database settings (XAMPP defaults: user `root`, empty password)

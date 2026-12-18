@@ -184,5 +184,6 @@ require __DIR__ . '/includes/header.php';
     </div>
   </div>
 </div>
+<?php 
 // Include the shared page footer
-<?php require __DIR__ . '/includes/footer.php'; ?>
+require __DIR__ . '/includes/footer.php'; ?>
