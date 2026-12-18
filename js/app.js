@@ -151,8 +151,10 @@
       return '';
     },
     mobile: function (v) {
-      return /^\+?[0-9]{9,15}$/.test(v.trim()) ? '' : 'Enter 9 to 15 digits (for example 0501234567).';
-    },
+      return /^(05\d{8}|\+9665\d{8})$/.test(v.trim())
+          ? ''
+          : 'Enter a valid Saudi mobile number (e.g. 0501234567).';
+  },
     email: function (v) {
       v = v.trim();
       if (!EMAIL_RE.test(v)) return 'Enter a valid email address.';

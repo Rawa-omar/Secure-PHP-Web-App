@@ -37,8 +37,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = 'Enter your name (up to 100 characters).';
     }
     // Check that the mobile number has a valid number of digits
-    if (!preg_match('/^\+?[0-9]{9,15}$/', $mobile)) {
-        $errors[] = 'Enter a valid mobile number, digits only (for example 0501234567).';
+    if (!preg_match('/^(05\d{8}|\+9665\d{8})$/', $mobile)) {
+        $errors[] = 'Please enter a valid Saudi mobile number.';
     }
     // Check that the email address has a valid format
     if (!filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($email) > 150) {
