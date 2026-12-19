@@ -37,7 +37,14 @@ function fetch_json(string $url, array $headers = [], int $timeout = 8): ?array 
         }
     }
 
-    if ($body === false || $code !== 200) {
+   /*  if ($body === false || $code !== 200) {
+        return null;
+    }
+    $data = json_decode($body, true);
+    return is_array($data) ? $data : null;
+}*/
+
+ if ($body === false || $code !== 200) {
         return null;
     }
     $data = json_decode($body, true);
@@ -117,13 +124,23 @@ function get_nvd_latest(int $count = 5): ?array {
     return array_slice($list, 0, $count);   // may be an empty list if nothing was published
 }
 
-// ---------- API 3: Cloudflare Radar (needs a free API token) ----------
-// Share of mobile vs desktop web traffic worldwide, last 7 days.
+
+// ---------- API 3: Cloudflare Radar ----------
+// Global mobile vs desktop traffic over the last 7 days.
 function get_radar_devices(string $token): ?array {
     $url = 'https://api.cloudflare.com/client/v4/radar/http/summary/device_type?dateRange=7d&format=json';
-    $data = fetch_json($url, ['Authorization: Bearer ' . $token]);
+    $data = fetch_json($url, [
+        'Authorization: Bearer ' . $token
+    ]);
+
+    if (!is_array($data) || ($data['success'] ?? false) !== true) {
+    error_log('Cloudflare Radar response: ' . json_encode($data));
+    return null;
+ }
+
     return $data['result']['summary_0'] ?? null;
 }
+
 
 // ---------- API 4: Have I Been Pwned - Pwned Passwords (k-anonymity, no key) ----------
 // Only the first 5 characters of the SHA-1 hash are sent, so the password never leaves the server.
