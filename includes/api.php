@@ -37,13 +37,6 @@ function fetch_json(string $url, array $headers = [], int $timeout = 8): ?array 
         }
     }
 
-   /*  if ($body === false || $code !== 200) {
-        return null;
-    }
-    $data = json_decode($body, true);
-    return is_array($data) ? $data : null;
-}*/
-
  if ($body === false || $code !== 200) {
         return null;
     }
